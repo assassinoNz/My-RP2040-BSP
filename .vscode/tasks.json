@@ -1,0 +1,165 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "clean",
+            "type": "process",
+            "command": "cargo",
+            "args": ["clean"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "group": "build"
+        },
+        {
+            "label": "build (debug)",
+            "type": "process",
+            "command": "cargo",
+            "args": ["build"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["clean"],
+            "group": "build"
+        },
+        {
+            "label": "build (release)",
+            "type": "process",
+            "command": "cargo",
+            "args": ["build", "--release"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["clean"],
+            "group": "build"
+        },
+        {
+            "label": "flash (debug)",
+            "type": "process",
+            "command": "probe-rs",
+            "args": ["run", "--chip", "RP2040", "./target/thumbv6m-none-eabi/debug/my-bsp"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["build (debug)"],
+        },
+        {
+            "label": "flash (release)",
+            "type": "process",
+            "command": "probe-rs",
+            "args": ["run", "--chip", "RP2040", "./target/thumbv6m-none-eabi/release/my-bsp"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["build (release)"],
+        },
+        {
+            "label": "elf: view whole assembly (debug)",
+            "type": "process",
+            "command": "cargo",
+            "args": ["objdump", "--", "--disassemble-all"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["clean"],
+        },
+        {
+            "label": "elf: view whole assembly (release)",
+            "type": "process",
+            "command": "cargo",
+            "args": ["objdump", "--release", "--", "--disassemble-all"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["clean"],
+        },
+        {
+            "label": "elf: view section headers (release)",
+            "type": "process",
+            "command": "cargo",
+            "args": ["objdump", "--release", "--", "--section-headers"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["clean"],
+        },
+        {
+            "label": "elf: view section headers (debug)",
+            "type": "process",
+            "command": "cargo",
+            "args": ["objdump", "--", "--section-headers"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["clean"],
+        },
+        {
+            "label": "elf: view symbols table (debug)",
+            "type": "process",
+            "command": "cargo",
+            "args": ["objdump", "--", "--syms"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["clean"],
+        },
+        {
+            "label": "elf: view .vector_table (debug)",
+            "type": "process",
+            "command": "cargo",
+            "args": ["objdump", "--", "--disassemble", "--section=.vector_table"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["clean"],
+        },
+        {
+            "label": "elf: view .text (debug)",
+            "type": "process",
+            "command": "cargo",
+            "args": ["objdump", "--", "--disassemble", "--section=.text"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["clean"],
+        },
+        {
+            "label": "elf: view .rodata (debug)",
+            "type": "process",
+            "command": "cargo",
+            "args": ["objdump", "--", "--disassemble", "--section=.rodata"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["clean"],
+        },
+        {
+            "label": "elf: view .data (debug)",
+            "type": "process",
+            "command": "cargo",
+            "args": ["objdump", "--", "--disassemble", "--section=.data"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "dependsOn": ["clean"],
+        },
+        {
+            "label": "elf: view .bss (debug)",
+            "type": "process",
+            "command": "cargo",
+            "args": ["objdump", "--", "--disassemble", "--section=.bss"],
+            "problemMatcher": [
+                "$rustc"
+            ],
+            "group": "build"
+        },
+        {
+            "label": "start: OpenOCD",
+            "type": "process",
+            "command": "openocd",
+            "args": ["-f", "interface/cmsis-dap.cfg", "-f", "target/rp2040.cfg", "-c", "adapter speed 5000"],
+            "problemMatcher": [],
+            "group": "test"
+        }
+    ]
+}

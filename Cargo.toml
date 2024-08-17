@@ -1,0 +1,14 @@
+[package]
+authors = ["assassino"]
+edition = "2018"
+name = "my-bsp"
+version = "0.1.0"
+
+[[bin]]
+name = "my-bsp"
+test = false
+bench = false
+
+[dependencies]
+cortex-m = "0.7.7"
+rp2040-boot2 = "0.3.0"

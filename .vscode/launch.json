@@ -1,0 +1,42 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "debug: probe-rs (debug)",
+            "preLaunchTask": "${defaultBuildTask}",
+            "type": "probe-rs-debug",
+            "request": "launch",
+            "flashingConfig": {
+                "flashingEnabled": true,
+            },
+            "chip": "RP2040",
+            "coreConfigs": [
+                {
+                    "programBinary": "./target/thumbv6m-none-eabi/debug/my-bsp",
+                }
+            ]
+        },
+        {
+            "name": "debug: OpenOCD (debug)",
+            "request": "launch",
+            "type": "cortex-debug",
+            "cwd": "${workspaceRoot}",
+            "executable": "${workspaceFolder}/target/thumbv6m-none-eabi/debug/app",
+            "preLaunchTask": "Build (debug)",
+            "servertype": "external",
+            "gdbPath": "gdb-multiarch",
+            "gdbTarget": "localhost:3333",
+            "svdFile": "${workspaceFolder}/etc/rp2040.svd",
+            "runToEntryPoint": "main",
+            "preLaunchCommands": [
+                "monitor init",
+                "monitor reset init",
+                "monitor halt",
+            ],
+            "postRestartCommands": [
+                "break main",
+                "continue"
+            ],
+        }
+    ]
+}
