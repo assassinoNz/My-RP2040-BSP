@@ -12,10 +12,10 @@
             "group": "build"
         },
         {
-            "label": "build (debug)",
+            "label": "(debug) build",
             "type": "process",
             "command": "cargo",
-            "args": ["build"],
+            "args": ["build", "--debug"],
             "problemMatcher": [
                 "$rustc"
             ],
@@ -23,7 +23,7 @@
             "group": "build"
         },
         {
-            "label": "build (release)",
+            "label": "(release) build",
             "type": "process",
             "command": "cargo",
             "args": ["build", "--release"],
@@ -34,37 +34,37 @@
             "group": "build"
         },
         {
-            "label": "flash (debug)",
+            "label": "(debug) flash",
             "type": "process",
             "command": "probe-rs",
             "args": ["run", "--chip", "RP2040", "./target/thumbv6m-none-eabi/debug/my-bsp"],
             "problemMatcher": [
                 "$rustc"
             ],
-            "dependsOn": ["build (debug)"],
+            "dependsOn": ["(debug) build"],
         },
         {
-            "label": "flash (release)",
+            "label": "(release) flash",
             "type": "process",
             "command": "probe-rs",
             "args": ["run", "--chip", "RP2040", "./target/thumbv6m-none-eabi/release/my-bsp"],
             "problemMatcher": [
                 "$rustc"
             ],
-            "dependsOn": ["build (release)"],
+            "dependsOn": ["(release) build"],
         },
         {
-            "label": "elf: view whole assembly (debug)",
+            "label": "(debug) elf: view whole assembly",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--", "--disassemble-all"],
+            "args": ["objdump", "--debug", "--", "--disassemble-all"],
             "problemMatcher": [
                 "$rustc"
             ],
             "dependsOn": ["clean"],
         },
         {
-            "label": "elf: view whole assembly (release)",
+            "label": "(release) elf: view whole assembly",
             "type": "process",
             "command": "cargo",
             "args": ["objdump", "--release", "--", "--disassemble-all"],
@@ -74,7 +74,7 @@
             "dependsOn": ["clean"],
         },
         {
-            "label": "elf: view section headers (release)",
+            "label": "(release) elf: view section headers",
             "type": "process",
             "command": "cargo",
             "args": ["objdump", "--release", "--", "--section-headers"],
@@ -84,82 +84,74 @@
             "dependsOn": ["clean"],
         },
         {
-            "label": "elf: view section headers (debug)",
+            "label": "(debug) elf: view section headers",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--", "--section-headers"],
+            "args": ["objdump", "--debug", "--", "--section-headers"],
             "problemMatcher": [
                 "$rustc"
             ],
             "dependsOn": ["clean"],
         },
         {
-            "label": "elf: view symbols table (debug)",
+            "label": "(debug) elf: view symbols table",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--", "--syms"],
+            "args": ["objdump", "--debug", "--", "--syms"],
             "problemMatcher": [
                 "$rustc"
             ],
             "dependsOn": ["clean"],
         },
         {
-            "label": "elf: view .vector_table (debug)",
+            "label": "(debug) elf: view .xip.vector_table",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--", "--disassemble", "--section=.vector_table"],
+            "args": ["objdump", "--debug", "--", "--disassemble", "--section=.xip.vector_table"],
             "problemMatcher": [
                 "$rustc"
             ],
             "dependsOn": ["clean"],
         },
         {
-            "label": "elf: view .text (debug)",
+            "label": "(debug) elf: view .text",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--", "--disassemble", "--section=.text"],
+            "args": ["objdump", "--debug", "--", "--disassemble", "--section=.text"],
             "problemMatcher": [
                 "$rustc"
             ],
             "dependsOn": ["clean"],
         },
         {
-            "label": "elf: view .rodata (debug)",
+            "label": "(debug) elf: view .rodata",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--", "--disassemble", "--section=.rodata"],
+            "args": ["objdump", "--debug", "--", "--disassemble", "--section=.rodata"],
             "problemMatcher": [
                 "$rustc"
             ],
             "dependsOn": ["clean"],
         },
         {
-            "label": "elf: view .data (debug)",
+            "label": "(debug) elf: view .data",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--", "--disassemble", "--section=.data"],
+            "args": ["objdump", "--debug", "--", "--disassemble", "--section=.data"],
             "problemMatcher": [
                 "$rustc"
             ],
             "dependsOn": ["clean"],
         },
         {
-            "label": "elf: view .bss (debug)",
+            "label": "(debug) elf: view .bss",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--", "--disassemble", "--section=.bss"],
+            "args": ["objdump", "--debug", "--", "--disassemble", "--section=.bss"],
             "problemMatcher": [
                 "$rustc"
             ],
-            "group": "build"
-        },
-        {
-            "label": "start: OpenOCD",
-            "type": "process",
-            "command": "openocd",
-            "args": ["-f", "interface/cmsis-dap.cfg", "-f", "target/rp2040.cfg", "-c", "adapter speed 5000"],
-            "problemMatcher": [],
-            "group": "test"
+            "dependsOn": ["clean"],
         }
     ]
 }

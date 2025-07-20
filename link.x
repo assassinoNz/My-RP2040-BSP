@@ -1,24 +1,25 @@
 MEMORY {
-    BOOT2 : ORIGIN = 0x10000000, LENGTH = 0x100
-    FLASH : ORIGIN = 0x10000100, LENGTH = 2048K - 0x100
-    RAM   : ORIGIN = 0x20000000, LENGTH = 264K
+    ROM                  : ORIGIN = 0x00000000, LENGTH = 0x4000         /* 16KB ROM */
+    XIP                  : ORIGIN = 0x10000000, LENGTH = 0x1000000      /* 16MB XIP Flash */
+    SRAM                 : ORIGIN = 0x20000000, LENGTH = 0x42000        /* 264KB SRAM */
+    APB_PERIPHERALS      : ORIGIN = 0x40000000, LENGTH = 0x6c000
+    AHB_LITE_PERIPHERALS : ORIGIN = 0x50000000, LENGTH = 0x400000
+    IOPORT_REGISTERS     : ORIGIN = 0xd0000000, LENGTH = 0x17c
+    CORTEXM0_REGISTERS   : ORIGIN = 0xe0000000, LENGTH = 0xeda0
 }
 
 SECTIONS {
-    /* .boot2 section satrts at the begining of BOOT2 area */
-    .boot2 ORIGIN(BOOT2) : {
-        KEEP(*(.boot2)); /* Keep everything related to .boot2 even if they are not used */
-    } > BOOT2 /* .boot2 section must be inserted to BOOT2 area */
+    /* 
+        The .xip section starts with 2 main sections
+        1. BOOT2 bootloader
+        2. Vector table
+    */
 
-    .vector_table ORIGIN(FLASH) : {
-        /* 1. Initial Stack Pointer value. Recommended to point to end of RAM.
-        * This can be done using either Rust or the linker
-        * Currently, we are using Rust to place it (Check the Rust code)
-        * If using the linker, the following line must be uncommented.
-        */
-        /* LONG(ORIGIN(RAM) + LENGTH(RAM)); */
+    .xip.boot2 ORIGIN(XIP) : {
+        KEEP(*(.xip.boot2));                                            /* Keep everything related to .xip.boot2 even if they are not used */
+    } > XIP                                                             /* This section must be inserted to XIP area */
 
-        /* 2. Reset vector */
-        KEEP(*(.vector_table));
-    } > FLASH
+    .xip.vector_table : AT(ORIGIN(XIP) + SIZEOF(.xip.boot2)) {
+        KEEP(*(.xip.vector_table));                                     /* Keep everything related to .xip.vector_table even if they are not used */
+    } > XIP                                                             /* This section must be inserted to XIP area */
 }

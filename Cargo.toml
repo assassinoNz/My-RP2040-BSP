@@ -10,5 +10,6 @@ test = false
 bench = false
 
 [dependencies]
-cortex-m = "0.7.7"
+cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
 rp2040-boot2 = "0.3.0"
+rtt-target = "0.6.1"
