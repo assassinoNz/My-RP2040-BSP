@@ -2,8 +2,8 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "debug: probe-rs (debug)",
-            "preLaunchTask": "build (debug)",
+            "name": "probe-rs",
+            "preLaunchTask": "(debug) build",
             "type": "probe-rs-debug",
             "request": "launch",
             "flashingConfig": {

@@ -2,7 +2,7 @@
 
 ## Prerequisites
 ### 1. Picoprobe
-Use a secondary Raspberry Pi Pico and flash it with pricoprbe firmware.
+Use a secondary Raspberry Pi Pico and flash it with pricoprobe firmware.
 
 ### 2. Visual Studio Code Extensions
 - Debugger for probe-rs
@@ -22,7 +22,7 @@ cargo install cargo-binutils;
 ### 3. Install probe-rs
 - Make sure to update Linux udev rules
 ```bash
-sudo apt install -y pkg-config libudev-dev cmake git;
+sudo apt install -y pkg-config libudev-dev cmake;
 cargo install probe-rs-tools --locked;
 ```
 

@@ -1,11 +1,78 @@
-struct Register(*const u32);
+pub struct Register(*mut u32);
 
 impl Register {
-    pub fn set(&self, bit: u8) {
-        unsafe {
-            let value_ptr = self.0 as *mut u32;
-            *value_ptr |= 1 << bit;
-        }
+    pub fn at(addr: *mut u32) -> Self {
+        Self(addr)
+    }
+
+    pub fn read(&self) -> u32 {
+        unsafe { *self.0 }
+    }
+
+    pub fn write(&self, val: u32) {
+        unsafe { *self.0 = val; }
+    }
+
+    pub fn bit(&self, bit: u32) -> RegisterBit {
+        RegisterBit(self.is_set(bit))
+    }
+
+    pub fn set_all(&self) -> Register {
+        self.write(0xffffffff);
+
+        Register(self.0)
+    }
+
+    pub fn set(&self, bit: u32) -> Register {
+        self.write(self.read() | 1u32 << bit);
+
+        Register(self.0)
+    }
+
+    pub fn clear(&self, bit: u32) -> Register {
+        self.write(self.read() & !(1u32 << bit));
+
+        Register(self.0)
+    }
+
+    pub fn clear_all(&self) -> Register {
+        self.write(0);
+
+        Register(self.0)
+    }
+
+    pub fn toggle(&self, bit: u32) -> Register {
+        self.write(self.read() ^ 1u32 << bit);
+
+        Register(self.0)
+    }
+
+    fn get(&self, bit: u32) -> u32 {
+        self.read() >> bit & 1
+    }
+
+    fn is_set(&self, bit: u32) -> bool {
+        self.get(bit) == 1u32
+    }
+
+    fn is_clear(&self, bit: u32) -> bool {
+        self.get(bit) == 0u32
+    }
+}
+
+pub struct RegisterBit(bool);
+
+impl RegisterBit {
+    pub fn get(&self) -> bool {
+        self.0
+    }
+
+    pub fn is_set(&self) -> bool {
+        self.0 == true
+    }
+
+    pub fn is_clear(&self) -> bool {
+        self.0 == false
     }
 }
 
@@ -20,7 +87,9 @@ pub mod xip {
 
     impl Default for Vector {
         fn default() -> Self {
-            Self { handler: crate::default_irq_handler }
+            Self {
+                handler: crate::default_irq_handler,
+            }
         }
     }
 
@@ -28,52 +97,52 @@ pub mod xip {
     pub struct VectorTable {
         pub SP: Vector,
         pub RESET: Vector,
-        pub NMI: Vector,
-        pub HARD_FAULT: Vector,
-        pub Res0: Vector,
-        pub Res1: Vector,
-        pub Res2: Vector,
-        pub Res3: Vector,
-        pub Res4: Vector,
-        pub Res5: Vector,
-        pub Res6: Vector,
-        pub SV_CALL: Vector,
-        pub Res7: Vector,
-        pub Res8: Vector,
-        pub PEND_SV: Vector,
-        pub SYS_TICK: Vector,
-        pub TIMER_IRQ_0: Vector,
-        pub TIMER_IRQ_1: Vector,
-        pub TIMER_IRQ_2: Vector,
-        pub TIMER_IRQ_3: Vector,
-        pub PWM_IRQ_WRAP: Vector,
-        pub USBCTRL_IRQ: Vector,
-        pub XIP_IRQ: Vector,
-        pub PIO0_IRQ_0: Vector,
-        pub PIO0_IRQ_1: Vector,
-        pub PIO1_IRQ_0: Vector,
-        pub PIO1_IRQ_1: Vector,
-        pub DMA_IRQ_0: Vector,
-        pub DMA_IRQ_1: Vector,
-        pub IO_IRQ_BANK0: Vector,
-        pub IO_IRQ_QSPI: Vector,
-        pub SIO_IRQ_PROC0: Vector,
-        pub SIO_IRQ_PROC1: Vector,
-        pub CLOCKS_IRQ: Vector,
-        pub SPI0_IRQ: Vector,
-        pub SPI1_IRQ: Vector,
-        pub UART0_IRQ: Vector,
-        pub UART1_IRQ: Vector,
-        pub ADC_IRQ_FIFO: Vector,
-        pub I2C0_IRQ: Vector,
-        pub I2C1_IRQ: Vector,
-        pub RTC_IRQ: Vector,
-        pub SW0_IRQ: Vector,
-        pub SW1_IRQ: Vector,
-        pub SW2_IRQ: Vector,
-        pub SW3_IRQ: Vector,
-        pub SW4_IRQ: Vector,
-        pub SW5_IRQ: Vector,
+        pub NMI: Option<Vector>,
+        pub HARD_FAULT: Option<Vector>,
+        pub Res0: Option<Vector>,
+        pub Res1: Option<Vector>,
+        pub Res2: Option<Vector>,
+        pub Res3: Option<Vector>,
+        pub Res4: Option<Vector>,
+        pub Res5: Option<Vector>,
+        pub Res6: Option<Vector>,
+        pub SV_CALL: Option<Vector>,
+        pub Res7: Option<Vector>,
+        pub Res8: Option<Vector>,
+        pub PEND_SV: Option<Vector>,
+        pub SYS_TICK: Option<Vector>,
+        pub TIMER_IRQ_0: Option<Vector>,
+        pub TIMER_IRQ_1: Option<Vector>,
+        pub TIMER_IRQ_2: Option<Vector>,
+        pub TIMER_IRQ_3: Option<Vector>,
+        pub PWM_IRQ_WRAP: Option<Vector>,
+        pub USBCTRL_IRQ: Option<Vector>,
+        pub XIP_IRQ: Option<Vector>,
+        pub PIO0_IRQ_0: Option<Vector>,
+        pub PIO0_IRQ_1: Option<Vector>,
+        pub PIO1_IRQ_0: Option<Vector>,
+        pub PIO1_IRQ_1: Option<Vector>,
+        pub DMA_IRQ_0: Option<Vector>,
+        pub DMA_IRQ_1: Option<Vector>,
+        pub IO_IRQ_BANK0: Option<Vector>,
+        pub IO_IRQ_QSPI: Option<Vector>,
+        pub SIO_IRQ_PROC0: Option<Vector>,
+        pub SIO_IRQ_PROC1: Option<Vector>,
+        pub CLOCKS_IRQ: Option<Vector>,
+        pub SPI0_IRQ: Option<Vector>,
+        pub SPI1_IRQ: Option<Vector>,
+        pub UART0_IRQ: Option<Vector>,
+        pub UART1_IRQ: Option<Vector>,
+        pub ADC_IRQ_FIFO: Option<Vector>,
+        pub I2C0_IRQ: Option<Vector>,
+        pub I2C1_IRQ: Option<Vector>,
+        pub RTC_IRQ: Option<Vector>,
+        pub SW0_IRQ: Option<Vector>,
+        pub SW1_IRQ: Option<Vector>,
+        pub SW2_IRQ: Option<Vector>,
+        pub SW3_IRQ: Option<Vector>,
+        pub SW4_IRQ: Option<Vector>,
+        pub SW5_IRQ: Option<Vector>,
     }
 }
 
@@ -106,7 +175,7 @@ pub mod apb_peripherals {
 
         impl SysInfo {
             pub const PTR: *const RegisterBlock =
-                crate::addresses::apb_peripherals::SYSINFO_BASE as *const _;
+                crate::addr::apb_peripherals::SYSINFO_BASE as *const _;
         }
 
         impl core::ops::Deref for SysInfo {
@@ -134,7 +203,7 @@ pub mod apb_peripherals {
 
         impl SysCfg {
             pub const PTR: *const RegisterBlock =
-                crate::addresses::apb_peripherals::SYSCFG_BASE as *const _;
+                crate::addr::apb_peripherals::SYSCFG_BASE as *const _;
         }
 
         impl core::ops::Deref for SysCfg {
@@ -203,7 +272,8 @@ pub mod apb_peripherals {
         pub struct Clocks(pub core::marker::PhantomData<*const RegisterBlock>);
 
         impl Clocks {
-            pub const PTR: *const RegisterBlock = crate::addresses::apb_peripherals::CLOCKS_BASE as *const _;
+            pub const PTR: *const RegisterBlock =
+                crate::addr::apb_peripherals::CLOCKS_BASE as *const _;
         }
 
         impl core::ops::Deref for Clocks {
@@ -226,7 +296,8 @@ pub mod apb_peripherals {
         pub struct Resets(pub core::marker::PhantomData<*const RegisterBlock>);
 
         impl Resets {
-            pub const PTR: *const RegisterBlock = crate::addresses::apb_peripherals::RESETS_BASE as *const _;
+            pub const PTR: *const RegisterBlock =
+                crate::addr::apb_peripherals::RESETS_BASE as *const _;
         }
 
         impl core::ops::Deref for Resets {
