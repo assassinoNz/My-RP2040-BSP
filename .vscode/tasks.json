@@ -57,7 +57,7 @@
             "label": "(debug) elf: view whole assembly",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--debug", "--", "--disassemble-all"],
+            "args": ["objdump", "--", "--disassemble-all"],
             "problemMatcher": [
                 "$rustc"
             ],
@@ -87,7 +87,7 @@
             "label": "(debug) elf: view section headers",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--debug", "--", "--section-headers"],
+            "args": ["objdump", "--", "--section-headers"],
             "problemMatcher": [
                 "$rustc"
             ],
@@ -97,7 +97,7 @@
             "label": "(debug) elf: view symbols table",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--debug", "--", "--syms"],
+            "args": ["nm", "--", "--numeric-sort"],
             "problemMatcher": [
                 "$rustc"
             ],
@@ -107,7 +107,7 @@
             "label": "(debug) elf: view .xip.vector_table",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--debug", "--", "--disassemble", "--section=.xip.vector_table"],
+            "args": ["objdump", "--", "--disassemble", "--section=.xip.vector_table"],
             "problemMatcher": [
                 "$rustc"
             ],
@@ -117,7 +117,7 @@
             "label": "(debug) elf: view .text",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--debug", "--", "--disassemble", "--section=.text"],
+            "args": ["objdump", "--", "--disassemble", "--section=.text"],
             "problemMatcher": [
                 "$rustc"
             ],
@@ -127,7 +127,7 @@
             "label": "(debug) elf: view .rodata",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--debug", "--", "--disassemble", "--section=.rodata"],
+            "args": ["objdump", "--", "--disassemble", "--section=.rodata"],
             "problemMatcher": [
                 "$rustc"
             ],
@@ -137,7 +137,7 @@
             "label": "(debug) elf: view .data",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--debug", "--", "--disassemble", "--section=.data"],
+            "args": ["objdump", "--", "--disassemble", "--section=.data"],
             "problemMatcher": [
                 "$rustc"
             ],
@@ -147,7 +147,7 @@
             "label": "(debug) elf: view .bss",
             "type": "process",
             "command": "cargo",
-            "args": ["objdump", "--debug", "--", "--disassemble", "--section=.bss"],
+            "args": ["objdump", "--", "--disassemble", "--section=.bss"],
             "problemMatcher": [
                 "$rustc"
             ],

@@ -6,11 +6,11 @@ impl Register {
     }
 
     pub fn read(&self) -> u32 {
-        unsafe { *self.0 }
+        unsafe { core::ptr::read_volatile(self.0) }
     }
 
     pub fn write(&self, val: u32) {
-        unsafe { *self.0 = val; }
+        unsafe { core::ptr::write_volatile(self.0, val)}
     }
 
     pub fn bit(&self, bit: u32) -> RegisterBit {
